@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدية من آية</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        .page {
+            display: none;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        #page1 {
+            display: flex;
+            background-color: #ffb6c1; /* وردي */
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            background-color: #ff69b4;
+            color: white;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #ff1493;
+        }
+        #countdown {
+            font-size: 24px;
+            margin-top: 10px;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الصفحة الأولى -->
+    <div id="page1" class="page">
+        <h1>هدية من آية</h1>
+        <button onclick="showPage('page2')">اضغط هنا</button>
+    </div>
+
+    <!-- الصفحة الثانية -->
+    <div id="page2" class="page" style="display: flex; background-color: #ffe4e1;">
+        <h2>اختر زر واحد</h2>
+        <button onclick="showPage('page3')">زر 1</button>
+        <button onclick="showPage('page3')">زر 2</button>
+    </div>
+
+    <!-- الصفحة الثالثة -->
+    <div id="page3" class="page" style="display: flex; background-color: #fff0f5; flex-direction: column;">
+        <h2>ابتسم اخذتلك صورة📸</h2>
+        <p>تواصل معي عشان استغلك واحذفها💸🫦</p>
+        <p>حركات هكر وهيك</p>
+        <p>مع تحياتي آية الجبور❤️</p>
+        <p><strong>اطلع قبل ما يخلص عد</strong></p>
+        <div id="countdown">10</div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.style.display = 'none');
+            document.getElementById(pageId).style.display = 'flex';
+            if(pageId === 'page3') startCountdown();
+        }
+
+        function startCountdown() {
+            let count = 10;
+            const countdownEl = document.getElementById('countdown');
+            countdownEl.textContent = count;
+            const interval = setInterval(() => {
+                count--;
+                countdownEl.textContent = count;
+                if(count <= 0) clearInterval(interval);
+            }, 1000);
+        }
+
+        // بدء الصفحة الأولى تلقائيًا
+        document.getElementById('page1').style.display = 'flex';
+    </script>
+
+</body>
+</html>
